@@ -1,6 +1,6 @@
 import { jsonResponse, verifyDashboardUser } from "../_shared/auth.js";
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MAX_BODY_BYTES = 45000;
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 1800;
