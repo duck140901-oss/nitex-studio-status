@@ -24,9 +24,9 @@ SAFA (Smart, Accurate, Fast Assistant) is a read-only conversational reporting a
 
 ## Implementation plan
 - [ ] Define and review the question/data scope (overview, production status, date ranges, categories, holidays, virtual tours).
-- [ ] Choose AI provider/model and configure secrets on the server side only.
-- [ ] Create a protected server/Edge Function endpoint with authentication, rate limits and request validation.
-- [ ] Create a compact, validated read-only data payload for SAFA from the current synced data; avoid sending unnecessary personal data.
+- [x] Select initial model/backend: Cloudflare Workers AI (prototype model) using a server-side AI binding; configuration and quota verification remain pending.
+- [x] Add a protected Cloudflare Pages Function endpoint with auth allowlist, request validation and per-user KV rate limit.
+- [ ] Connect the chat UI to send a compact, validated read-only data payload from the current synced dashboard; avoid unnecessary personal data.
 - [ ] Build a responsive chat panel consistent with the existing Liquid Glass theme.
 - [ ] Add useful suggested questions and a loading/error state.
 - [ ] Test against known totals, unsupported questions, stale data, and prompt injection attempts.
