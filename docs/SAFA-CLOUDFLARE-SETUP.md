@@ -29,11 +29,11 @@ This endpoint also requires the existing `AUTH_KV` binding. The endpoint will re
   }
 }
 ```
-The browser must send the user's current dashboard data. Only necessary data should be included, and avoid unnecessary personal information.
+The browser sends up to 300 recent status rows with selected fields, up to 100 holidays/weekends/tours, and the data timestamp. No team profile/contact data or message contents from the workbook are included. The user's question and conversation are sent to Cloudflare Workers AI.
 
 ## Limitations and review
 - The configured model is @cf/google/gemma-4-26b-a4b-it, based on Cloudflare's recent model recommendations. Model availability, quota and pricing can change; confirm in Cloudflare before production use.
 - AI output may be inaccurate; validate with workbook figures before using it for decisions.
-- No chat UI is included in this backend-only step.
+- Chat UI is now included in `index.html`, with authenticated requests and a compact payload from the synced workbook data.
 - Do not include secret keys in browser code or source files.
 - Verify deployment and bindings before treating the endpoint as production-ready.
