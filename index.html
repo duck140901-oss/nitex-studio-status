@@ -1892,11 +1892,12 @@ function bindSafa(){
 /* ---- Excel sync: owner picks the updated .xlsx, every viewer gets it ---- */
 const D8=v=>v instanceof Date?iso(new Date(v.getTime()+12*36e5)):null;
 function parse(buf){const wb=XLSX.read(buf,{cellDates:true}),g=s=>XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:null}),rows=[];
- // Studio Status columns: Qty=D, Status=E, Product In=F, milestones=G:K, Days=L, Type=M, Note=O.
- g('Studio Status').slice(8).forEach(r=>{if(!r[5]||!r[4])return;rows.push({q:Number(r[3])||0,s:String(r[4]).trim(),i:D8(r[5]),sh:D8(r[6]),c:D8(r[7]),g:D8(r[8]),k:D8(r[9]),u:D8(r[10]),d:Number(r[11])||0,t:String(r[12]||'').trim(),n:r[14]||''})});
- // Holidays & Weekends: holiday name=B, From=C, To=D; worked Saturday=G.
- const hol=[],sat=[];g('Holidays & Weekends').slice(25).forEach(r=>{if(r[1]&&r[2])hol.push({n:r[1],f:D8(r[2]),t:D8(r[3])});if(r[6])sat.push(D8(r[6]))});
- const tour=[];g('360 Virtual Tour').slice(2).forEach(r=>{if(r[2])tour.push({n:r[1],c:String(r[2]).trim(),o:r[3],b:r[4],l:r[5],d:r[6] instanceof Date?D8(r[6]):r[6],s:/live/i.test(r[7]||''),k:r[8]})});
+ // Studio Status sheet range starts in column B: Year=A0, Month=A1, Qty=A2, Status=A3, Product In=A4, stages=A5:A9, Days=A10, Type=A11, Note=A13.
+ g('Studio Status').slice(8).forEach(r=>{if(!r[4]||!r[3])return;rows.push({q:Number(r[2])||0,s:String(r[3]).trim(),i:D8(r[4]),sh:D8(r[5]),c:D8(r[6]),g:D8(r[7]),k:D8(r[8]),u:D8(r[9]),d:Number(r[10])||0,t:String(r[11]||'').trim(),n:r[13]||''})});
+ // Holidays sheet range starts in column B: holiday name=A0, From=A1, To=A2; worked Saturday=A5.
+ const hol=[],sat=[];g('Holidays & Weekends').slice(25).forEach(r=>{if(r[0]&&r[1])hol.push({n:r[0],f:D8(r[1]),t:D8(r[2])});if(r[5])sat.push(D8(r[5]))});
+ // 360 Virtual Tour range starts at A2: serial=A0, factory=A1, setup=A2, brand=A3, location=A4, shooting date=A5, online status=A6, link=A7.
+ const tour=[];g('360 Virtual Tour').slice(1).forEach(r=>{if(r[1])tour.push({n:r[0],c:String(r[1]).trim(),o:r[2],b:r[3],l:r[4],d:r[5] instanceof Date?D8(r[5]):r[5],s:/live/i.test(r[6]||''),k:r[7]})});
  return{rows,hol,sat,tour,at:new Date().toISOString()}}
 let oneDriveSyncTimer=null;
 let oneDriveSyncInFlight=false;
