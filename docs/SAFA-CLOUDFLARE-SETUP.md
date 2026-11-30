@@ -7,9 +7,9 @@
 - Uses the existing `AUTH_KV` binding for a simple per-user limit (10 requests/minute).
 - Read-only. Does not access or update the workbook or dashboard directly.
 - Accepts a compact dashboard data payload from the authenticated browser. The client must provide parsed data; this endpoint does not independently retrieve the OneDrive workbook.
-- Request size, message count, row count and message length are limited.
+- Request size (100 KB), message count, row count and message length are limited.
 
-## Required Cloudflare binding
+## Required Cloudflare bindings
 In Cloudflare Pages project `nitex-studio-status`, add a Workers AI binding:
 - Binding name: `AI`
 - Select your Workers AI account
@@ -37,3 +37,9 @@ The browser sends up to 300 recent status rows with selected fields, up to 100 h
 - Chat UI is now included in `index.html`, with authenticated requests and a compact payload from the synced workbook data.
 - Do not include secret keys in browser code or source files.
 - Verify deployment and bindings before treating the endpoint as production-ready.
+
+
+## Brand and behavior
+SAFA is the Arabic name صفا, associated with purity, clarity, serenity and being unclouded. Its Islamic association includes As-Safa, one of the two sacred hills mentioned in Surah Al-Baqarah 2:158. Brand line: **SAFA — Bringing clarity to information.**
+
+The assistant should answer in Bangla or English to match the question, use a respectful neutral tone, and avoid unsupported claims. The browser sends only a compact subset of the current dashboard data; the endpoint does not independently access OneDrive.
