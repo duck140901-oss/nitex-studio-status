@@ -1,4 +1,4 @@
-import { jsonResponse, verifyDashboardUser } from "../_shared/auth.js";
+import { jsonResponse, verifyDashboardUser } from "../../_shared/auth.js";
 
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MAX_BODY_BYTES = 45000;
