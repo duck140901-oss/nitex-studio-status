@@ -1857,7 +1857,7 @@ function bindSafa(){
    const token=sessionResult.data?.session?.access_token;
    if(!token)throw new Error('Your dashboard session has expired. Please sign in again.');
    const data={
-    rows:D.rows.slice(-300).map(r=>({q:r.q,s:r.s,i:r.i,sh:r.sh,c:r.c,g:r.g,k:r.k,u:r.u,d:r.d,t:r.t})),
+    rows:D.rows.slice(-500).map(r=>({q:r.q,s:r.s,i:r.i,sh:r.sh,c:r.c,g:r.g,k:r.k,u:r.u,d:r.d,t:r.t,n:r.n})),
     hol:D.hol.slice(-100).map(h=>({n:h.n,f:h.f,t:h.t})),
     sat:D.sat.slice(-100),
     tour:D.tour.slice(-100).map(t=>({n:t.n,c:t.c,o:t.o,b:t.b,l:t.l,d:t.d,s:t.s})),
@@ -1892,8 +1892,10 @@ function bindSafa(){
 /* ---- Excel sync: owner picks the updated .xlsx, every viewer gets it ---- */
 const D8=v=>v instanceof Date?iso(new Date(v.getTime()+12*36e5)):null;
 function parse(buf){const wb=XLSX.read(buf,{cellDates:true}),g=s=>XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:null}),rows=[];
- g('Studio Status').slice(8).forEach(r=>{if(r[2]==null||!r[4])return;rows.push({q:+r[2],s:r[3]||'',i:D8(r[4]),sh:D8(r[5]),c:D8(r[6]),g:D8(r[7]),k:D8(r[8]),u:D8(r[9]),d:+r[10]||0,t:r[11]||'',n:r[13]||''})});
- const hol=[],sat=[];g('Holidays & Weekends').slice(25).forEach(r=>{if(r[0]&&r[1])hol.push({n:r[0],f:D8(r[1]),t:D8(r[2])});if(r[5])sat.push(D8(r[5]))});
+ // Studio Status columns: Qty=D, Status=E, Product In=F, milestones=G:K, Days=L, Type=M, Note=O.
+ g('Studio Status').slice(8).forEach(r=>{if(!r[5]||!r[4])return;rows.push({q:Number(r[3])||0,s:String(r[4]).trim(),i:D8(r[5]),sh:D8(r[6]),c:D8(r[7]),g:D8(r[8]),k:D8(r[9]),u:D8(r[10]),d:Number(r[11])||0,t:String(r[12]||'').trim(),n:r[14]||''})});
+ // Holidays & Weekends: holiday name=B, From=C, To=D; worked Saturday=G.
+ const hol=[],sat=[];g('Holidays & Weekends').slice(25).forEach(r=>{if(r[1]&&r[2])hol.push({n:r[1],f:D8(r[2]),t:D8(r[3])});if(r[6])sat.push(D8(r[6]))});
  const tour=[];g('360 Virtual Tour').slice(2).forEach(r=>{if(r[2])tour.push({n:r[1],c:String(r[2]).trim(),o:r[3],b:r[4],l:r[5],d:r[6] instanceof Date?D8(r[6]):r[6],s:/live/i.test(r[7]||''),k:r[8]})});
  return{rows,hol,sat,tour,at:new Date().toISOString()}}
 let oneDriveSyncTimer=null;
