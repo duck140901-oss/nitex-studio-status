@@ -52,10 +52,15 @@ export async function onRequest({ request, env }) {
   if (!validData(body?.data) || !Array.isArray(body?.messages) || body.messages.length < 1 || body.messages.length > MAX_MESSAGES) {
     return jsonResponse({ error: "Invalid SAFA request payload." }, 400);
   }
-  const messages = body.messages.map(m => {
-    if (!m || !["user", "assistant"].includes(m.role) || typeof m.content !== "string" || !m.content.trim() || m.content.length > MAX_MESSAGE_CHARS) throw new Error("Invalid message");
-    return { role: m.role, content: m.content.trim() };
-  });
+  let messages;
+  try {
+    messages = body.messages.map(m => {
+      if (!m || !["user", "assistant"].includes(m.role) || typeof m.content !== "string" || !m.content.trim() || m.content.length > MAX_MESSAGE_CHARS) throw new Error("Invalid message");
+      return { role: m.role, content: m.content.trim() };
+    });
+  } catch {
+    return jsonResponse({ error: "Invalid message format." }, 400);
+  }
   if (messages[messages.length - 1].role !== "user") return jsonResponse({ error: "The last message must be a user question." }, 400);
 
   const dataContext = JSON.stringify(body.data);
