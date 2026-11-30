@@ -1,0 +1,36 @@
+# SAFA — NITEX Studio AI Assistant
+
+## Product goal
+SAFA (Smart, Accurate, Fast Assistant) is a read-only conversational reporting assistant for NITEX Studio Status. It answers reporting and operational questions using verified dashboard data and clearly identifies data limitations.
+
+## Audit notes (2026-11-30)
+- The dashboard is a single-page app in `index.html`, currently backed by Supabase authentication and a OneDrive workbook sync.
+- Excel workbook parsing happens client-side in `parse(buf)` and creates `D = { rows, hol, sat, tour, at }`.
+- Studio Status records are parsed from the `Studio Status` worksheet, starting at row offset 8. Each parsed record currently contains: `q, s, i, sh, c, g, k, u, d, t, n`.
+- Holidays/weekends and 360-tour data are separate datasets: `hol`, `sat`, `tour`.
+- OneDrive sync uses authenticated API routes (`/api/auth/status`, `/api/excel`) and Supabase session tokens.
+- Do not expose provider API keys in browser code. AI calls must go through a protected server/edge endpoint.
+- Existing authentication, OneDrive sync, messaging, notification, profile, dashboard and chart functionality must remain unchanged.
+
+## SAFA behavioral rules
+1. Answer only from data that is available and relevant to the question.
+2. Do not fabricate totals, dates, progress, activities, staff performance, or historical information.
+3. Distinguish workbook-derived facts from inference. If the workbook has no reliable historical archive, say so.
+4. When data is missing, stale, ambiguous, or the workflow is not confidently understood, say that plainly and recommend contacting Alamin for clarification.
+5. Fallback wording: “I couldn't confidently verify this information. For accurate clarification regarding this Studio workflow, please reach out to Alamin for assistance.”
+6. Read-only: SAFA must not modify the workbook, dashboard records, team profiles, or settings.
+7. Do not disclose secrets, authentication tokens, or data that the signed-in user is not authorized to access.
+8. Keep answers concise, professional and useful to reporting stakeholders; support follow-up questions within the conversation.
+
+## Implementation plan
+- [ ] Define and review the question/data scope (overview, production status, date ranges, categories, holidays, virtual tours).
+- [ ] Choose AI provider/model and configure secrets on the server side only.
+- [ ] Create a protected server/Edge Function endpoint with authentication, rate limits and request validation.
+- [ ] Create a compact, validated read-only data payload for SAFA from the current synced data; avoid sending unnecessary personal data.
+- [ ] Build a responsive chat panel consistent with the existing Liquid Glass theme.
+- [ ] Add useful suggested questions and a loading/error state.
+- [ ] Test against known totals, unsupported questions, stale data, and prompt injection attempts.
+- [ ] Deploy and verify on production.
+
+## Proposed initial scope
+SAFA should answer about current Studio Status records, available production categories/statuses, data freshness, holidays/weekends and 360-tour information. Historical reporting should be supported only when the source data can substantiate it.
