@@ -1,8 +1,6 @@
 /* ===== NITEX motion, phase 4: liquid nav glide + light sweep, cursor spotlight, ripple, theme fade =====
    Liquid navigation, cursor spotlight, button ripple and smooth theme transition. */
 :root{--fx-ease:cubic-bezier(.22,1,.36,1);--fx-spring:cubic-bezier(.34,1.45,.55,1)}
-html[data-theme=light]{--fx-spot:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--b-acc-rgb),.10),transparent 65%)}
-html[data-theme=dark]{--fx-spot:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 62%)}
 #nav{position:relative}
 #nav .nav{position:relative;z-index:1;overflow:hidden}
 .fx-glide{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--b-acc),#fff 16%),var(--b-acc));box-shadow:0 10px 26px rgba(var(--b-acc-rgb),.34),inset 0 1px 0 rgba(255,255,255,.38);will-change:transform,width,height}
@@ -11,8 +9,6 @@ html[data-theme=dark]{--fx-spot:radial-gradient(260px circle at var(--mx,50%) va
 html[data-theme] #app aside #nav.fx-on :is(.nav.on,.nav.on:hover,.nav.selected,.nav.selected:hover){background:transparent!important;box-shadow:none!important}
 .c,.team-directory-card{position:relative}
 .btn{position:relative;overflow:hidden}
-.fx-spot{position:absolute!important;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;background:var(--fx-spot);transition:opacity .3s ease}
-@media(hover:hover){:is(.c,.team-directory-card,.btn,.profile-trigger,.header-icon-button,#nav .nav):hover>.fx-spot{opacity:1}}
 .fx-ripple{position:absolute;left:var(--rx);top:var(--ry);width:var(--rs);height:var(--rs);margin:calc(var(--rs)/-2) 0 0 calc(var(--rs)/-2);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,0) 66%)}
 :is(button,a,input,select,textarea,.nav):focus-visible{outline:2px solid rgba(var(--b-acc-rgb),.65);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){
