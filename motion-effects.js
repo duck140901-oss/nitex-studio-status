@@ -53,17 +53,6 @@ var iv=setInterval(function(){
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queue);
  queue();
 },200);
-/* Cursor spotlight */
-var T='.c,.team-directory-card,.btn,.profile-trigger,.header-icon-button,#nav .nav',raf=0,pe;
-document.addEventListener('pointermove',function(e){
- if(RM.matches||e.pointerType==='touch')return;pe=e;if(raf)return;
- raf=requestAnimationFrame(function(){
-  raf=0;var el=pe.target.closest&&pe.target.closest(T);if(!el)return;
-  var s=el.querySelector(':scope>.fx-spot');
-  if(!s){s=document.createElement('i');s.className='fx-spot';s.setAttribute('aria-hidden','true');el.appendChild(s)}
-  var r=el.getBoundingClientRect();el.style.setProperty('--mx',pe.clientX-r.left+'px');el.style.setProperty('--my',pe.clientY-r.top+'px');
- });
-},{passive:true});
 /* Button and navigation ripple */
 document.addEventListener('pointerdown',function(e){
  if(RM.matches)return;
